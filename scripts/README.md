@@ -2,6 +2,34 @@
 
 This directory contains helpers for downloading the deployment datasets and importing route and POI data into SmartWays. Run the shell scripts from the repository root.
 
+## Import AEVF Excel POIs
+
+The AEVF workbook can be imported independently of the RurAllure deployment pipeline.
+For local use, install `requirements.txt` and run:
+
+```bash
+cd backend
+python manage.py import_aevf_pois --dry-run
+python manage.py import_aevf_pois
+```
+
+For Docker, rebuild the backend to include the command and `openpyxl`, and copy the workbook
+into the mounted data directory:
+
+```bash
+mkdir -p docker-data/POI_data
+cp POI_data/AEVF_SmartWays_POIs.xlsx docker-data/POI_data/
+docker compose build backend
+docker compose run --rm backend python manage.py import_aevf_pois \
+  /data/POI_data/AEVF_SmartWays_POIs.xlsx --dry-run
+docker compose run --rm backend python manage.py import_aevf_pois \
+  /data/POI_data/AEVF_SmartWays_POIs.xlsx
+```
+
+New POIs are public by default; add `--draft` to create drafts. Repeating the command updates
+AEVF imports at the same coordinates without duplicating them. Other sources are kept separate.
+See [AEVF import behavior and options](../backend/pois/README.md#aevf-smartways-excel-pois).
+
 ## Prepare Import Data
 
 The helper script downloads these shared Google Drive files when local ZIPs are not already present:

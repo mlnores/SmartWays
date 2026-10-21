@@ -205,6 +205,50 @@ COUNTRY_BOUNDARIES_PATH=/data/geoboundaries_adm0.geojson
 
 ## Import Commands
 
+### AEVF SmartWays Excel POIs
+
+Install the root `requirements.txt` (including `openpyxl`), then run from `backend/`:
+
+```bash
+python manage.py import_aevf_pois --dry-run
+python manage.py import_aevf_pois
+```
+
+The default workbook is `POI_data/AEVF_SmartWays_POIs.xlsx`. An explicit path is also supported:
+
+```bash
+python manage.py import_aevf_pois /path/to/AEVF_SmartWays_POIs.xlsx --dry-run
+python manage.py import_aevf_pois /path/to/AEVF_SmartWays_POIs.xlsx --draft
+python manage.py import_aevf_pois --country-boundaries /path/to/geoboundaries_adm0.geojson
+python manage.py import_aevf_pois --skip-country-annotation
+```
+
+Behavior:
+
+- Reads the `POIs` sheet, locates the template headers, and skips empty template rows.
+- Imports coordinates, translations, comma-separated categories, phone, email, and website.
+  Ignores contact placeholders such as `*`. Reports fax values because there is no fax field.
+- Validates all rows before writing. Invalid data reports Excel row numbers and aborts the import.
+  Writes are atomic. A dry run validates and plans the import without any database writes.
+- Groups translation rows at exactly the same coordinates into one POI. English is the reference
+  language when available. Conflicting rows for the same coordinates and language abort the import.
+- Reuses categories by normalized slug or translated name and creates only used, missing categories
+  with English labels. Ambiguous existing category matches abort the import.
+- Creates public POIs by default; `--draft` creates new POIs as drafts. Existing publication state is preserved.
+- Annotates countries using the `CountryBoundary` database table, or the explicit GeoJSON path.
+  If no boundaries are available, new country codes remain blank. Existing country codes are kept
+  when no country is derived. If the boundary table is missing, the command warns and continues
+  without country annotation. Run `python manage.py migrate` to apply `pois.0015_countryboundary`,
+  then `import_country_boundaries` to populate it.
+- Uses a reserved `aevf-<coordinate-hash>` translation slug to identify imported POIs on later runs.
+  Reordering rows and correcting titles update the same records. Coordinate changes create new POIs.
+  The workbook has no source IDs, so keep these generated slugs intact for repeat imports.
+- Repeat imports update workbook translations and contact fields, add workbook categories, and preserve
+  other categories, extra languages, and media. Rows removed from the workbook are not deleted.
+  POIs from other sources are kept separate, including those at the same coordinates.
+- Does not import images. The supplied workbook's `Images` sheet is empty; a warning is emitted if
+  a later workbook contains image rows. The category catalog's unused entries are not imported.
+
 ### Full RurAllure POI Dump
 
 ```bash
