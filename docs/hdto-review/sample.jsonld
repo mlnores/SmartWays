@@ -1,0 +1,276 @@
+{
+  "@context": {
+    "hdt": "http://isl.ics.forth.gr/ontology/echoes/",
+    "crm": "http://www.cidoc-crm.org/cidoc-crm/",
+    "schema": "https://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "sw": "https://example.org/smartways-review/ns/",
+    "ex": "https://example.org/smartways-review/id/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "ex:heritage/174553",
+      "@type": "hdt:HC3_Tangible_Heritage_Entity",
+      "schema:name": [
+        {
+          "@value": "Kathedrale St. George der Märtyrer",
+          "@language": "de"
+        },
+        {
+          "@value": "Cathedral Basilica of St. George the Martyr",
+          "@language": "en"
+        },
+        {
+          "@value": "Catedral Basílica de San Jorge Mártir",
+          "@language": "es"
+        },
+        {
+          "@value": "Cathédrale Saint-Georges-le-Martyr",
+          "@language": "fr"
+        },
+        {
+          "@value": "Basilica Cattedrale di S. Giorgio Martire",
+          "@language": "it"
+        }
+      ],
+      "crm:P53_has_former_or_current_location": {
+        "@id": "ex:place/174553"
+      },
+      "hdt:HP1_has_digital_twin": {
+        "@id": "ex:twin/174553"
+      }
+    },
+    {
+      "@id": "ex:place/174553",
+      "@type": "crm:E53_Place"
+    },
+    {
+      "@id": "ex:record/poi/174553",
+      "@type": "crm:E31_Document",
+      "crm:P70_documents": {
+        "@id": "ex:heritage/174553"
+      },
+      "sw:sourceTable": "pois_poi",
+      "sw:sourceId": 174553
+    },
+    {
+      "@id": "ex:twin/174553",
+      "@type": "hdt:HC2_Heritage_Digital_Twin",
+      "hdt:HP33_contains": {
+        "@id": "ex:graph/174553/v2"
+      },
+      "hdt:HP34_contained": {
+        "@id": "ex:graph/174553/v1"
+      },
+      "dcterms:description": {
+        "@value": "Proposed purpose: publish the SmartWays curated description of this heritage entity. Responsible authority and validity period require review.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "ex:graph/174553/v1",
+      "@type": "hdt:HC16_Heritage_Proposition_Set",
+      "dcterms:source": {
+        "@id": "ex:record/poi/174553"
+      }
+    },
+    {
+      "@id": "ex:graph/174553/v2",
+      "@type": "hdt:HC16_Heritage_Proposition_Set",
+      "dcterms:source": {
+        "@id": "ex:record/poi/174553"
+      },
+      "hdt:HP32_replaced": {
+        "@id": "ex:graph/174553/v1"
+      }
+    },
+    {
+      "@id": "ex:maintenance/174553/v2",
+      "@type": "hdt:HC11_Digital_Twin_Maintenance",
+      "hdt:HP18_has_documented": {
+        "@id": "ex:heritage/174553"
+      },
+      "hdt:HP19_has_composed": {
+        "@id": "ex:twin/174553"
+      },
+      "hdt:HP30_added_content": {
+        "@id": "ex:graph/174553/v2"
+      },
+      "hdt:HP31_deleted_content": {
+        "@id": "ex:graph/174553/v1"
+      },
+      "sw:illustrative": true
+    },
+    {
+      "@id": "ex:service/174513",
+      "@type": "schema:Hotel",
+      "schema:name": [
+        {
+          "@value": "Beobachten",
+          "@language": "de"
+        },
+        {
+          "@value": "Watch",
+          "@language": "en"
+        },
+        {
+          "@value": "Ver",
+          "@language": "es"
+        },
+        {
+          "@value": "Montre",
+          "@language": "fr"
+        },
+        {
+          "@value": "Orologio",
+          "@language": "it"
+        }
+      ],
+      "sw:sourceTable": "pois_poi",
+      "sw:sourceId": 174513
+    },
+    {
+      "@id": "ex:route/157",
+      "@type": [
+        "crm:E73_Information_Object",
+        "schema:TouristTrip"
+      ],
+      "schema:name": [
+        {
+          "@value": "Romea Strata Official",
+          "@language": "it"
+        }
+      ],
+      "sw:sourceTable": "pois_route",
+      "sw:sourceId": 157,
+      "sw:stage": [
+        {
+          "@id": "ex:stage/4515"
+        },
+        {
+          "@id": "ex:stage/4516"
+        }
+      ]
+    },
+    {
+      "@id": "ex:stage/4515",
+      "@type": "sw:RouteStage",
+      "sw:route": {
+        "@id": "ex:route/157"
+      },
+      "sw:itinerary": {
+        "@id": "ex:itinerary/2599"
+      },
+      "sw:stageNumber": 1
+    },
+    {
+      "@id": "ex:itinerary/2599",
+      "@type": [
+        "crm:E73_Information_Object",
+        "schema:Trip"
+      ],
+      "schema:name": [
+        {
+          "@value": "RSEE01 - Tallinn > Saku",
+          "@language": "it"
+        }
+      ],
+      "sw:sourceTable": "pois_itinerary",
+      "sw:sourceId": 2599
+    },
+    {
+      "@id": "ex:stage/4516",
+      "@type": "sw:RouteStage",
+      "sw:route": {
+        "@id": "ex:route/157"
+      },
+      "sw:itinerary": {
+        "@id": "ex:itinerary/2600"
+      },
+      "sw:stageNumber": 2
+    },
+    {
+      "@id": "ex:itinerary/2600",
+      "@type": [
+        "crm:E73_Information_Object",
+        "schema:Trip"
+      ],
+      "schema:name": [
+        {
+          "@value": "RSEE02 - Saku > Hageri",
+          "@language": "it"
+        }
+      ],
+      "sw:sourceTable": "pois_itinerary",
+      "sw:sourceId": 2600
+    },
+    {
+      "@id": "ex:tradition/demo",
+      "@type": "hdt:HC4_Intangible_Heritage_Entity",
+      "schema:name": {
+        "@value": "Illustrative harvest celebration",
+        "@language": "en"
+      },
+      "hdt:HP6_has_manifestation_event": {
+        "@id": "ex:event/demo-2025"
+      },
+      "sw:illustrative": true
+    },
+    {
+      "@id": "ex:event/demo-2025",
+      "@type": "crm:E5_Event",
+      "schema:name": "Illustrative 2025 occurrence",
+      "crm:P4_has_time-span": {
+        "@id": "ex:time/demo-2025"
+      },
+      "sw:illustrative": true
+    },
+    {
+      "@id": "ex:time/demo-2025",
+      "@type": "crm:E52_Time-Span",
+      "crm:P82a_begin_of_the_begin": {
+        "@value": "2025-09-20T00:00:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "crm:P82b_end_of_the_end": {
+        "@value": "2025-09-22T00:00:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "sw:illustrative": true
+    },
+    {
+      "@id": "ex:edition/demo-2026",
+      "@type": "crm:E73_Information_Object",
+      "schema:name": "Illustrative cancelled 2026 edition record",
+      "sw:tradition": {
+        "@id": "ex:tradition/demo"
+      },
+      "sw:year": 2026,
+      "sw:isCancelled": true,
+      "sw:illustrative": true
+    },
+    {
+      "@id": "ex:graph/174553/v1",
+      "@graph": [
+        {
+          "@id": "ex:heritage/174553",
+          "@type": "hdt:HC3_Tangible_Heritage_Entity",
+          "sw:reviewNote": "Candidate tangible heritage classification",
+          "sw:illustrative": true
+        }
+      ]
+    },
+    {
+      "@id": "ex:graph/174553/v2",
+      "@graph": [
+        {
+          "@id": "ex:heritage/174553",
+          "@type": "hdt:HC3_Tangible_Heritage_Entity",
+          "sw:reviewNote": "Reviewed tangible heritage classification",
+          "sw:illustrative": true
+        }
+      ]
+    }
+  ]
+}
