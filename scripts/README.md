@@ -2,6 +2,41 @@
 
 This directory contains helpers for downloading the deployment datasets and importing route and POI data into SmartWays. Run the shell scripts from the repository root.
 
+## Replace Hemma Pilgerweg Etappe 06 Geometry
+
+With the local SmartWays Python environment active, preview and apply from the repository root:
+
+```bash
+cd backend
+python manage.py replace_hemma_geometry --dry-run
+python manage.py replace_hemma_geometry
+```
+
+This command reads `POI_data/Etappe 06 Hemma Pilgerweg St. Lambrecht-Metnitz (RSAT23).gpx`
+and matches translations containing `Etappe 06 Hemma Pilgerweg` (case-insensitive).
+The narrower title distinguishes Etappe 06 from Etappe 07. It requires exactly one matching
+itinerary with two endpoint waypoints and one segment. It replaces the track and endpoint
+coordinates, recalculates distance, and updates the geometry fingerprint. Titles, publication
+state, route membership, media, buffer settings, and other metadata are preserved. GPX
+waypoint POIs are not imported. This is a direct maintenance operation and can update public itineraries.
+
+Before writing, it backs up the old itinerary JSON to `docker-data/geometry-backups/`.
+Use `--gpx`, `--title-contains`, or `--backup-dir` to override those defaults.
+
+For Docker, rebuild the backend image to include the new command and copy the GPX into the
+mounted data directory. From the repository root:
+
+```bash
+mkdir -p docker-data/POI_data
+cp 'POI_data/Etappe 06 Hemma Pilgerweg St. Lambrecht-Metnitz (RSAT23).gpx' docker-data/POI_data/
+docker compose build backend
+docker compose run --rm backend python manage.py replace_hemma_geometry \
+  --gpx '/data/POI_data/Etappe 06 Hemma Pilgerweg St. Lambrecht-Metnitz (RSAT23).gpx' \
+  --backup-dir /data/geometry-backups --dry-run
+```
+
+Remove `--dry-run` to apply the replacement to the Docker database.
+
 ## Import AEVF Excel POIs
 
 The AEVF workbook can be imported independently of the RurAllure deployment pipeline.
