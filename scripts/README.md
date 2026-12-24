@@ -15,9 +15,24 @@ python manage.py replace_hemma_geometry
 This command reads `POI_data/Etappe 06 Hemma Pilgerweg St. Lambrecht-Metnitz (RSAT23).gpx`
 and matches translations containing `Etappe 06 Hemma Pilgerweg` (case-insensitive).
 The narrower title distinguishes Etappe 06 from Etappe 07. It requires exactly one matching
-itinerary with two endpoint waypoints and one segment. It replaces the track and endpoint
-coordinates, recalculates distance, and updates the geometry fingerprint. Titles, publication
-state, route membership, media, buffer settings, and other metadata are preserved. GPX
+itinerary with waypoint endpoints, optional intermediate POI/waypoint stops, and one segment
+per consecutive point pair. Add `--itinerary-id 427` to restrict the title match to a specific
+database ID (IDs differ between deployments).
+
+Existing stops retain their IDs, order, labels, coordinates, and other saved properties.
+The command projects each stop onto the nearest point of the GPX and splits the track there,
+preserving every original track section. It does not move POIs or add straight detours to them.
+Each segment keeps its own `bufferMeters` or `bufferDistanceMeters`. The preview shows each
+stop's distance from the GPX and position along the track, plus each resulting segment's point
+count, distance, and buffers. Stops farther than 100 m are rejected; change the threshold
+explicitly with `--max-stop-distance-meters` only after reviewing the mismatch. Reversed,
+coincident, or endpoint projections are rejected rather than reordering stops or creating
+zero-length segments.
+
+It replaces the track and endpoint coordinates, recalculates all segment distances, updates
+the geometry fingerprint, and records the replacement in `source.geometryReplacement`.
+Web-edited itineraries without `source` are supported; `savedAt` is updated when present.
+Titles, publication state, route membership, media, and other metadata are preserved. GPX
 waypoint POIs are not imported. This is a direct maintenance operation and can update public itineraries.
 
 Before writing, it backs up the old itinerary JSON to `docker-data/geometry-backups/`.
@@ -36,6 +51,9 @@ docker compose run --rm backend python manage.py replace_hemma_geometry \
 ```
 
 Remove `--dry-run` to apply the replacement to the Docker database.
+On the official deployment, add `--itinerary-id 427` to both commands to target that itinerary.
+After pulling command changes, rebuild the backend image again before repeating the preview;
+`docker compose run` uses that image. No frontend rebuild is needed for this maintenance command.
 
 ## Import AEVF Excel POIs
 
